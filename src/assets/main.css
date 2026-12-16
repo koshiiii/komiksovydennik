@@ -1,14 +1,5 @@
-@font-face {
-  font-family: 'Komika Title';
-  src: url('./fonts/KomikaTitle-Axis.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   --kd-black: #111111;
-  --kd-side: #161616;
   --kd-white: #ffffff;
   --kd-gray-50: #f5f5f5;
   --kd-gray-200: #e2e2e2;
@@ -25,7 +16,7 @@
   --kd-font-heading: 'Rubik', sans-serif;
   --kd-font-comic: 'Komika Title', 'Rubik', sans-serif;
 
-  --kd-page-width: 1200px;
+  --kd-page-width: 1440px;
 }
 
 [data-theme='dark'] {
@@ -44,7 +35,7 @@
 html,
 body {
   margin: 0;
-  background: var(--kd-side);
+  background: var(--kd-white);
 }
 
 body {
@@ -54,7 +45,7 @@ body {
 }
 
 .v-application {
-  background: var(--kd-side) !important;
+  background: var(--kd-white) !important;
   font-family: var(--kd-font-body) !important;
 }
 
@@ -68,8 +59,6 @@ a:not(.v-btn) {
 
 .kd-page {
   width: 100%;
-  max-width: var(--kd-page-width);
-  margin: 0 auto;
   background: var(--kd-white);
   min-height: 100vh;
   display: flex;
@@ -77,7 +66,11 @@ a:not(.v-btn) {
 }
 
 .kd-container {
+  width: 100%;
+  max-width: var(--kd-page-width);
+  margin-inline: auto;
   padding: 0 32px;
+  box-sizing: border-box;
 }
 
 @media (max-width: 700px) {

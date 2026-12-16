@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { navLinks } from '@/data/navigation'
+import logo from '@/assets/logo.svg'
 
 const year = new Date().getFullYear()
 const repoUrl = 'https://github.com/koshiiii/komiksovydennik'
@@ -12,10 +13,7 @@ const projectLinks = [{ href: `${repoUrl}/issues`, label: 'Nahlásiť chybu' }]
     <div class="app-footer__inner kd-container">
       <section class="app-footer__brand">
         <RouterLink to="/" class="app-footer__logo" aria-label="Komiksový denník – domov">
-          <svg class="app-footer__mark" viewBox="0 0 40 40" aria-hidden="true">
-            <path d="M4 6h32v22H18l-8 8v-8H4z" fill="currentColor" />
-            <path d="M11 13h18M11 19h12" stroke="#ffd23f" stroke-width="3" stroke-linecap="round" />
-          </svg>
+          <img :src="logo" alt="" class="app-footer__mark" />
           <span class="app-footer__wordmark">
             <span>Komiksový</span>
             <span>denník</span>
@@ -75,8 +73,8 @@ const projectLinks = [{ href: `${repoUrl}/issues`, label: 'Nahlásiť chybu' }]
 }
 
 .app-footer__mark {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
 }
 
 .app-footer__wordmark {

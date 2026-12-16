@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { navLinks } from '@/data/navigation'
+import logo from '@/assets/logo.svg'
 import ComicCover from './ComicCover.vue'
 import { useComicsStore } from '@/stores/comics'
 import { useSettingsStore } from '@/stores/settings'
@@ -32,10 +33,7 @@ function openSearch() {
 <template>
   <header class="app-header kd-container">
     <RouterLink to="/" class="app-header__logo" aria-label="Komiksový denník – domov">
-      <svg class="app-header__mark" viewBox="0 0 40 40" aria-hidden="true">
-        <path d="M4 6h32v22H18l-8 8v-8H4z" fill="currentColor" />
-        <path d="M11 13h18M11 19h12" stroke="#ffd23f" stroke-width="3" stroke-linecap="round" />
-      </svg>
+      <img :src="logo" alt="" class="app-header__mark" />
       <span class="app-header__wordmark">
         <span>Komiksový</span>
         <span>denník</span>
@@ -138,8 +136,8 @@ function openSearch() {
 }
 
 .app-header__mark {
-  width: 38px;
-  height: 38px;
+  width: 46px;
+  height: 46px;
 }
 
 .app-header__wordmark {
