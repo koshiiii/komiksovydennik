@@ -1,22 +1,109 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useComicsStore } from '@/stores/comics'
+import { computed, ref } from 'vue'
+import HeroCarousel from '@/components/HeroCarousel.vue'
+import SectionTitle from '@/components/SectionTitle.vue'
+import FilterTabs from '@/components/FilterTabs.vue'
+import CoverSlider from '@/components/CoverSlider.vue'
+import DiaryCard from '@/components/DiaryCard.vue'
+import { comics, diary } from '@/data/comics'
 
-const store = useComicsStore()
-const title = ref('')
+const tabs = [
+  { value: 'vsetko', label: 'Všetko' },
+  { value: 'citam', label: 'Čítam' },
+  { value: 'precitane', label: 'Prečítané' },
+  { value: 'chcem-citat', label: 'Chcem čítať' },
+  { value: 'Image', label: 'Image' },
+  { value: 'DC', label: 'DC' },
+  { value: 'Marvel', label: 'Marvel' },
+  { value: 'Vertigo', label: 'Vertigo' },
+]
 
-function add() {
-  if (!title.value.trim()) return
-  store.addComic(title.value.trim())
-  title.value = ''
-}
+const activeTab = ref('vsetko')
+
+const readingNow = computed(() => comics.filter((comic) => comic.status === 'citam'))
+
+const sliderComics = computed(() => {
+  if (activeTab.value === 'vsetko') return comics
+  return comics.filter(
+    (comic) => comic.status === activeTab.value || comic.publisher === activeTab.value,
+  )
+})
+
+const featuredEntries = computed(() => diary.slice(0, 2))
+const otherEntries = computed(() => diary.slice(2, 8))
 </script>
 
 <template>
-  <h1 class="text-h4 mb-4">Moje komiksy ({{ store.count }})</h1>
-  <v-text-field v-model="title" label="Názov komiksu" @keyup.enter="add" />
-  <v-btn color="primary" @click="add">Pridať</v-btn>
-  <v-list>
-    <v-list-item v-for="comic in store.comics" :key="comic.id" :title="comic.title" />
-  </v-list>
+  <div class="home">
+    <HeroCarousel :comics="readingNow" />
+
+    <SectionTitle title="objavuj" />
+    <FilterTabs v-model="activeTab" :tabs="tabs" label="Filter komiksov" />
+    <CoverSlider :comics="sliderComics" />
+
+    <div class="home__diary kd-container">
+      <SectionTitle title="z denníka" subtitle="Posledné záznamy z čítania" />
+      <div class="home__grid home__grid--two">
+        <DiaryCard v-for="entry in featuredEntries" :key="entry.id" :entry="entry" large />
+      </div>
+      <div class="home__grid home__grid--three">
+        <DiaryCard v-for="entry in otherEntries" :key="entry.id" :entry="entry" />
+      </div>
+      <div class="home__more">
+        <v-btn to="/dennik" variant="outlined" rounded="0" size="large" class="home__more-btn">
+          Celý denník
+        </v-btn>
+      </div>
+    </div>
+  </div>
 </template>
+
+<style scoped>
+.home {
+  padding-top: 0;
+}
+
+.home__diary {
+  background: var(--kd-white);
+  padding-bottom: 56px;
+}
+
+.home__grid {
+  display: grid;
+  gap: 18px 30px;
+  margin-bottom: 18px;
+}
+
+.home__grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.home__grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.home__more {
+  display: flex;
+  justify-content: center;
+  padding-top: 24px;
+}
+
+.home__more-btn {
+  font-family: var(--kd-font-heading);
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .home__grid--three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .home__grid--two,
+  .home__grid--three {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
