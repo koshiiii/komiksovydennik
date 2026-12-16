@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import SectionTitle from '@/components/SectionTitle.vue'
 import DiaryCard from '@/components/DiaryCard.vue'
-import { diary } from '@/data/comics'
+import { useDiaryStore } from '@/stores/diary'
+
+const diaryStore = useDiaryStore()
 </script>
 
 <template>
@@ -20,7 +22,7 @@ import { diary } from '@/data/comics'
 
     <div class="diary__grid">
       <DiaryCard
-        v-for="(entry, index) in diary"
+        v-for="(entry, index) in diaryStore.entries"
         :key="entry.id"
         :entry="entry"
         :large="index < 2"

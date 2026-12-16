@@ -4,11 +4,7 @@ import { navLinks } from '@/data/navigation'
 const year = new Date().getFullYear()
 const repoUrl = 'https://github.com/koshiiii/komiksovydennik'
 
-const projectLinks = [
-  { href: repoUrl, label: 'Zdrojový kód' },
-  { href: `${repoUrl}/issues`, label: 'Nahlásiť chybu' },
-  { href: `${repoUrl}/commits/main`, label: 'História zmien' },
-]
+const projectLinks = [{ href: `${repoUrl}/issues`, label: 'Nahlásiť chybu' }]
 </script>
 
 <template>

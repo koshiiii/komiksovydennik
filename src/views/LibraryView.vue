@@ -44,7 +44,14 @@ const filteredComics = computed(() =>
         rounded="0"
         hide-details
       />
-      <v-btn color="#111" rounded="0" size="large" prepend-icon="mdi-plus" class="library__add">
+      <v-btn
+        to="/pridat"
+        color="#111"
+        rounded="0"
+        size="large"
+        prepend-icon="mdi-plus"
+        class="library__add"
+      >
         Pridať komiks
       </v-btn>
     </div>

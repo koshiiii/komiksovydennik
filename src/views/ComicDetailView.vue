@@ -7,14 +7,16 @@ import StarRating from '@/components/StarRating.vue'
 import IssueGrid from '@/components/IssueGrid.vue'
 import DiaryCard from '@/components/DiaryCard.vue'
 import FilterTabs from '@/components/FilterTabs.vue'
-import { diary, STATUS_LABELS } from '@/data/comics'
+import { STATUS_LABELS } from '@/data/comics'
 import { useComicsStore } from '@/stores/comics'
+import { useDiaryStore } from '@/stores/diary'
 
 const route = useRoute()
 const comicsStore = useComicsStore()
+const diaryStore = useDiaryStore()
 
 const comic = computed(() => comicsStore.findById(String(route.params.id)))
-const entries = computed(() => diary.filter((entry) => entry.comicId === comic.value?.id))
+const entries = computed(() => diaryStore.entriesForComic(String(route.params.id)))
 
 // Zatiaľ len lokálny stav pre dizajn – neskôr sa presunie do Pinia store
 const rating = ref(0)

@@ -1,5 +1,5 @@
 // Typy a vzorové dáta.
-// sampleComics slúžia len ako počiatočný obsah Pinia store (src/stores/comics.ts).
+// sampleComics a sampleDiary slúžia len ako počiatočný obsah Pinia store (src/stores).
 
 export type ReadingStatus = 'citam' | 'precitane' | 'chcem-citat' | 'odlozene'
 
@@ -221,61 +221,61 @@ export const sampleComics: Comic[] = [
   },
 ]
 
-export const diary: DiaryEntry[] = [
+export const sampleDiary: DiaryEntry[] = [
   {
     id: 'd1',
     comicId: 'invincible',
     title: 'Invincible: prečítané čísla 37 – 42',
-    date: '16. december 2026',
+    date: '16. decembra 2026',
     note: 'Najlepší oblúk doteraz.',
   },
   {
     id: 'd2',
     comicId: 'y-the-last-man',
     title: 'Y: The Last Man – polovica série za mnou',
-    date: '15. december 2026',
+    date: '15. decembra 2026',
     note: 'Prečítané čísla 21 – 27.',
   },
   {
     id: 'd3',
     comicId: 'sandman',
     title: 'The Sandman: začiatok tretieho zväzku',
-    date: '13. december 2026',
+    date: '13. decembra 2026',
     note: 'Čísla 17 a 18.',
   },
   {
     id: 'd4',
     comicId: 'watchmen',
     title: 'Watchmen dočítané, hodnotenie 5 hviezdičiek',
-    date: '11. december 2026',
+    date: '11. decembra 2026',
     note: 'Posledné tri čísla naraz.',
   },
   {
     id: 'd5',
     comicId: 'invincible',
     title: 'Invincible: čísla 25 – 36 cez víkend',
-    date: '12. december 2026',
+    date: '12. decembra 2026',
     note: '',
   },
   {
     id: 'd6',
     comicId: 'kingdom-come',
     title: 'Kingdom Come pridané do zoznamu „Chcem čítať“',
-    date: '10. december 2026',
+    date: '10. decembra 2026',
     note: '',
   },
   {
     id: 'd7',
     comicId: 'long-halloween',
     title: 'The Long Halloween dočítané',
-    date: '8. december 2026',
+    date: '8. decembra 2026',
     note: '',
   },
   {
     id: 'd8',
     comicId: 'born-again',
     title: 'Daredevil: Born Again odložené po 3. čísle',
-    date: '6. december 2026',
+    date: '6. decembra 2026',
     note: '',
   },
 ]

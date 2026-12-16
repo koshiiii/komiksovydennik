@@ -6,8 +6,8 @@ import FilterTabs from '@/components/FilterTabs.vue'
 import CoverSlider from '@/components/CoverSlider.vue'
 import DiaryCard from '@/components/DiaryCard.vue'
 import { storeToRefs } from 'pinia'
-import { diary } from '@/data/comics'
 import { useComicsStore } from '@/stores/comics'
+import { useDiaryStore } from '@/stores/diary'
 
 const tabs = [
   { value: 'vsetko', label: 'Všetko' },
@@ -32,8 +32,9 @@ const sliderComics = computed(() => {
   )
 })
 
-const featuredEntries = computed(() => diary.slice(0, 2))
-const otherEntries = computed(() => diary.slice(2, 8))
+const diaryStore = useDiaryStore()
+const featuredEntries = computed(() => diaryStore.entries.slice(0, 2))
+const otherEntries = computed(() => diaryStore.entries.slice(2, 8))
 </script>
 
 <template>

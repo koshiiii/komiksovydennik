@@ -13,6 +13,12 @@ const router = createRouter({
       meta: { title: 'Knižnica' },
     },
     {
+      path: '/pridat',
+      name: 'add-comic',
+      component: () => import('@/views/AddComicView.vue'),
+      meta: { title: 'Pridať komiks' },
+    },
+    {
       path: '/komiks/:id',
       name: 'comic-detail',
       component: () => import('@/views/ComicDetailView.vue'),
