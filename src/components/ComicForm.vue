@@ -116,7 +116,6 @@ function resizeImage(file: File, maxWidth = 400): Promise<string> {
       </div>
 
       <v-select v-model="form.status" :items="statuses" label="Stav čítania" />
-      <v-textarea v-model="form.tagline" label="Krátky popis" rows="2" auto-grow />
       <div class="comic-form__image">
         <span class="comic-form__label">Obálka (nepovinné)</span>
         <div class="comic-form__image-actions">

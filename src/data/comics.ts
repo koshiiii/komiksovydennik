@@ -15,7 +15,6 @@ export const sampleComics: Comic[] = [
     color: '#1f5fd6',
     ink: '#ffd23f',
     coverUrl: 'https://upload.wikimedia.org/wikipedia/en/0/07/Invincible_Issue_75.jpeg',
-    tagline: 'Syn najsilnejšieho hrdinu na Zemi zisťuje, čo znamená byť hrdinom.',
   },
   {
     id: 'amazing-spider-man',
@@ -31,7 +30,6 @@ export const sampleComics: Comic[] = [
     color: '#c8102e',
     ink: '#ffffff',
     coverUrl: 'https://upload.wikimedia.org/wikipedia/en/5/54/AmazingSpider-Man1.jpg',
-    tagline: 'Peter Parker sa učí, že s veľkou silou prichádza veľká zodpovednosť.',
   },
   {
     id: 'hush',
@@ -47,7 +45,6 @@ export const sampleComics: Comic[] = [
     color: '#1c1c22',
     ink: '#e9e4d8',
     coverUrl: 'https://upload.wikimedia.org/wikipedia/en/b/bb/Batman_608_%282002%29.jpg',
-    tagline: 'Záhadný muž v obväzoch pozná všetky Batmanove tajomstvá.',
   },
   {
     id: 'civil-war',
@@ -63,7 +60,6 @@ export const sampleComics: Comic[] = [
     color: '#2b4a8a',
     ink: '#ffffff',
     coverUrl: 'https://upload.wikimedia.org/wikipedia/en/2/23/Civil_War_7.jpg',
-    tagline: 'Iron Man a Captain America stoja proti sebe.',
   },
   {
     id: 'all-star-superman',
@@ -79,7 +75,6 @@ export const sampleComics: Comic[] = [
     color: '#1b4fb5',
     ink: '#ffd23f',
     coverUrl: 'https://upload.wikimedia.org/wikipedia/en/3/30/All_Star_Superman_Cover.jpg',
-    tagline: 'Superman má pred sebou posledný rok života.',
   },
   {
     id: 'long-halloween',
@@ -95,7 +90,6 @@ export const sampleComics: Comic[] = [
     color: '#f47a1f',
     ink: '#111111',
     coverUrl: 'https://upload.wikimedia.org/wikipedia/en/5/52/Batman_thelonghalloween.jpg',
-    tagline: 'Rok vrážd v Gothame, jeden vrah na každý sviatok.',
   },
   {
     id: 'year-one',
@@ -112,7 +106,6 @@ export const sampleComics: Comic[] = [
     ink: '#f2e6c9',
     coverUrl:
       'https://upload.wikimedia.org/wikipedia/en/b/b1/Batman_vol._1-404_%28January_1987%29.jpg',
-    tagline: 'Prvý rok Brucea Waynea v maske.',
   },
   {
     id: 'infinity-gauntlet',
@@ -128,7 +121,6 @@ export const sampleComics: Comic[] = [
     color: '#6a2c91',
     ink: '#ffd23f',
     coverUrl: 'https://upload.wikimedia.org/wikipedia/en/a/af/Infinity_Gauntlet_1.jpg',
-    tagline: 'Thanos získa všetky Kamene nekonečna.',
   },
   {
     id: 'red-son',
@@ -144,7 +136,6 @@ export const sampleComics: Comic[] = [
     color: '#b3261e',
     ink: '#ffd23f',
     coverUrl: 'https://upload.wikimedia.org/wikipedia/en/d/dd/Supermanredson.jpg',
-    tagline: 'Čo keby Superman pristál v Sovietskom zväze?',
   },
   {
     id: 'flashpoint',
@@ -160,7 +151,6 @@ export const sampleComics: Comic[] = [
     color: '#e0a800',
     ink: '#111111',
     coverUrl: 'https://upload.wikimedia.org/wikipedia/en/f/fa/Flashpoint_%28DC_Comics%29.png',
-    tagline: 'Flash sa zobudí vo svete, ktorý sám zmenil.',
   },
   {
     id: 'kravens-last-hunt',
@@ -176,7 +166,6 @@ export const sampleComics: Comic[] = [
     color: '#3f6b2a',
     ink: '#ffffff',
     coverUrl: 'https://upload.wikimedia.org/wikipedia/en/b/b5/Spider294.jpg',
-    tagline: 'Kraven sa rozhodne uloviť Spider-Mana raz a navždy.',
   },
   {
     id: 'days-of-future-past',
@@ -192,7 +181,6 @@ export const sampleComics: Comic[] = [
     color: '#8f1d1d',
     ink: '#ffd23f',
     coverUrl: 'https://upload.wikimedia.org/wikipedia/en/2/2a/X-Men_v1_141.jpg',
-    tagline: 'Kitty Pryde sa vracia z temnej budúcnosti, aby ju zmenila.',
   },
 ]
 

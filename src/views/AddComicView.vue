@@ -21,7 +21,6 @@ const form = ref<ComicFormData>({
   status: 'chcem-citat',
   color: '#1f5fd6',
   coverUrl: '',
-  tagline: '',
 })
 
 function save() {

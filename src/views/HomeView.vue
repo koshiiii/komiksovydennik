@@ -58,7 +58,6 @@ function next() {
                 <span class="hero__kicker">Práve čítam</span>
                 {{ comic.title }}
               </h2>
-              <p class="hero__tagline">{{ comic.tagline }}</p>
             </div>
             <div class="hero__art" :style="{ backgroundColor: comic.color }">
               <div class="hero__dots kd-halftone" aria-hidden="true"></div>
@@ -230,15 +229,6 @@ function next() {
   text-transform: uppercase;
   letter-spacing: 1px;
   color: var(--kd-accent);
-}
-
-.hero__tagline {
-  margin: 0;
-  font: 700 18px/1.35 var(--kd-font-heading);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #fff;
-  max-width: 460px;
 }
 
 .hero__art {

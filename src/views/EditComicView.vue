@@ -27,7 +27,6 @@ const form = ref<ComicFormData | null>(
         status: comic.status,
         color: comic.color,
         coverUrl: comic.coverUrl ?? '',
-        tagline: comic.tagline,
       }
     : null,
 )

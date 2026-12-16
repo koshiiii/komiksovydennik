@@ -52,7 +52,6 @@ function removeComic() {
           </p>
           <h2 class="wishlist__title">{{ comic.title }}</h2>
           <p class="wishlist__authors">{{ comic.authors }}</p>
-          <p class="wishlist__tagline">{{ comic.tagline }}</p>
         </div>
         <div class="wishlist__actions">
           <v-btn
@@ -140,11 +139,6 @@ function removeComic() {
   margin: 6px 0 0;
   font-size: 14px;
   color: var(--kd-text-soft);
-}
-
-.wishlist__tagline {
-  margin: 10px 0 0;
-  font-size: 15px;
 }
 
 .wishlist__actions {

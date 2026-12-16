@@ -14,7 +14,6 @@ export interface Comic {
   color: string
   ink: string
   coverUrl?: string
-  tagline: string
 }
 
 export type ComicFormData = Omit<Comic, 'id' | 'readIssues' | 'rating' | 'ink'>
