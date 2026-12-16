@@ -8,14 +8,17 @@ import IssueGrid from '@/components/IssueGrid.vue'
 import DiaryCard from '@/components/DiaryCard.vue'
 import FilterTabs from '@/components/FilterTabs.vue'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
-import { STATUS_LABELS, type ReadingStatus } from '@/data/comics'
+import { STATUS_LABELS, type ReadingStatus } from '@/types/comic'
 import { useComicsStore } from '@/stores/comics'
 import { useDiaryStore } from '@/stores/diary'
+import { useNotifyStore } from '@/stores/notify'
+import EmptyState from '@/components/EmptyState.vue'
 
 const route = useRoute()
 const router = useRouter()
 const comicsStore = useComicsStore()
 const diaryStore = useDiaryStore()
+const notify = useNotifyStore()
 
 const id = computed(() => String(route.params.id))
 const comic = computed(() => comicsStore.findById(id.value))
@@ -47,6 +50,7 @@ function changeProgress(newRead: number) {
   if (newRead > oldRead) {
     const range = newRead - oldRead === 1 ? `číslo ${newRead}` : `čísla ${oldRead + 1} – ${newRead}`
     diaryStore.addEntry(id.value, `${comic.value.title}: prečítané ${range}`)
+    notify.show(`Zapísané do denníka: ${range}`)
   }
 }
 
@@ -65,6 +69,7 @@ const deleteOpen = ref(false)
 function deleteComic() {
   diaryStore.removeEntriesForComic(id.value)
   comicsStore.removeComic(id.value)
+  notify.show('Komiks bol zmazaný')
   router.push('/kniznica')
 }
 </script>
@@ -148,7 +153,11 @@ function deleteComic() {
           <div v-if="entries.length" class="detail__entries">
             <DiaryCard v-for="entry in entries" :key="entry.id" :entry="entry" />
           </div>
-          <p v-else class="detail__empty">K tomuto komiksu zatiaľ nemáš žiadny záznam.</p>
+          <EmptyState
+            v-else
+            title="Zatiaľ žiadne záznamy"
+            text="Keď si označíš prečítané čísla, zapíšu sa sem."
+          />
         </section>
       </div>
     </div>
@@ -229,7 +238,7 @@ function deleteComic() {
 
 .detail__title {
   margin: 6px 0 0;
-  font: 400 76px/0.95 var(--kd-font-comic);
+  font: 400 68px/1.05 var(--kd-font-comic);
   letter-spacing: 1px;
   text-transform: uppercase;
 }
@@ -288,10 +297,6 @@ function deleteComic() {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 18px;
-}
-
-.detail__empty {
-  color: var(--kd-gray-500);
 }
 
 .detail__missing {

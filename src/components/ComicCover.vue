@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { Comic } from '@/data/comics'
+import type { Comic } from '@/types/comic'
 
 const props = withDefaults(
   defineProps<{
@@ -102,11 +102,11 @@ const coverStyle = computed(() => ({
   position: relative;
   margin-top: auto;
   font-family: var(--kd-font-comic);
-  font-size: 19cqw;
+  font-size: 13cqw;
   line-height: 0.95;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  overflow-wrap: break-word;
+  overflow-wrap: normal;
 }
 
 .comic-cover__authors {

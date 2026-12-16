@@ -1,4 +1,14 @@
 /* Globálne štýly – farby, písma a spoločné triedy pre celú stránku */
+
+/* Komiksové písmo pre logo, názvy komiksov a veľké čísla */
+@font-face {
+  font-family: 'Komika Title';
+  src: url('./fonts/KomikaTitle-Axis.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --kd-black: #111111;
   --kd-side: #161616;
@@ -12,7 +22,7 @@
 
   --kd-font-body: 'Inter', system-ui, -apple-system, sans-serif;
   --kd-font-heading: 'Rubik', 'Inter', sans-serif;
-  --kd-font-comic: 'Bangers', 'Rubik', sans-serif;
+  --kd-font-comic: 'Komika Title', 'Bangers', 'Rubik', sans-serif;
 
   --kd-page-width: 1200px;
 }

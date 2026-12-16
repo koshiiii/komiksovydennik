@@ -2,7 +2,7 @@
 import ComicCover from './ComicCover.vue'
 import ReadingProgress from './ReadingProgress.vue'
 import StarRating from './StarRating.vue'
-import { STATUS_LABELS, type Comic } from '@/data/comics'
+import { STATUS_LABELS, type Comic } from '@/types/comic'
 
 defineProps<{
   comic: Comic

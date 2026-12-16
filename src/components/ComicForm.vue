@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import ComicCover from './ComicCover.vue'
-import { STATUS_LABELS } from '@/data/comics'
-import { inkFor, type ComicFormData } from '@/stores/comics'
+import { STATUS_LABELS, type ComicFormData } from '@/types/comic'
+import { inkFor } from '@/stores/comics'
 
 withDefaults(
   defineProps<{

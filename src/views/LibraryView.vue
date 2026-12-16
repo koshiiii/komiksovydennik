@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import SectionTitle from '@/components/SectionTitle.vue'
 import FilterTabs from '@/components/FilterTabs.vue'
 import ComicTile from '@/components/ComicTile.vue'
+import EmptyState from '@/components/EmptyState.vue'
 import { storeToRefs } from 'pinia'
 import { useComicsStore } from '@/stores/comics'
 
@@ -93,7 +94,12 @@ const filteredComics = computed(() => {
     <div class="library__grid">
       <ComicTile v-for="comic in filteredComics" :key="comic.id" :comic="comic" />
     </div>
-    <p v-if="filteredComics.length === 0" class="library__empty">Nenašiel sa žiadny komiks.</p>
+    <EmptyState
+      v-if="filteredComics.length === 0"
+      icon="mdi-magnify"
+      title="Nenašiel sa žiadny komiks"
+      text="Skús iný text alebo iný filter."
+    />
   </div>
 </template>
 
@@ -116,12 +122,6 @@ const filteredComics = computed(() => {
 
 .library__sort {
   flex: 0 1 220px;
-}
-
-.library__empty {
-  padding: 48px 0;
-  text-align: center;
-  color: var(--kd-gray-500);
 }
 
 .library__add {

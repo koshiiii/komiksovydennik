@@ -1,9 +1,7 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
-import { sampleComics, type Comic, type ReadingStatus } from '@/data/comics'
-
-// Údaje, ktoré používateľ vyplní vo formulári (zvyšok doplní store)
-export type ComicFormData = Omit<Comic, 'id' | 'readIssues' | 'rating' | 'ink'>
+import { sampleComics } from '@/data/comics'
+import type { Comic, ComicFormData, ReadingStatus } from '@/types/comic'
 
 // Na tmavej obálke biely text, na svetlej čierny
 export function inkFor(color: string): string {

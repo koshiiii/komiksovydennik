@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import ComicCover from './ComicCover.vue'
-import type { Comic } from '@/data/comics'
+import type { Comic } from '@/types/comic'
 
 defineProps<{
   comics: Comic[]

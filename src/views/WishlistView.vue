@@ -1,11 +1,41 @@
 <script setup lang="ts">
+import { computed, ref } from 'vue'
 import SectionTitle from '@/components/SectionTitle.vue'
 import ComicCover from '@/components/ComicCover.vue'
-import { computed } from 'vue'
+import ConfirmDialog from '@/components/ConfirmDialog.vue'
+import EmptyState from '@/components/EmptyState.vue'
 import { useComicsStore } from '@/stores/comics'
+import { useDiaryStore } from '@/stores/diary'
+import { useNotifyStore } from '@/stores/notify'
+import type { Comic } from '@/types/comic'
 
 const comicsStore = useComicsStore()
+const diaryStore = useDiaryStore()
+const notify = useNotifyStore()
+
 const wishlist = computed(() => comicsStore.byStatus('chcem-citat'))
+
+function startReading(comic: Comic) {
+  comicsStore.setStatus(comic.id, 'citam')
+  diaryStore.addEntry(comic.id, `${comic.title}: začínam čítať`)
+  notify.show(`${comic.title} sa presunul medzi práve čítané`)
+}
+
+// Odobratie komiksu – najprv sa opýtame cez ConfirmDialog
+const comicToRemove = ref<Comic | null>(null)
+const confirmOpen = ref(false)
+
+function askRemove(comic: Comic) {
+  comicToRemove.value = comic
+  confirmOpen.value = true
+}
+
+function removeComic() {
+  if (!comicToRemove.value) return
+  diaryStore.removeEntriesForComic(comicToRemove.value.id)
+  comicsStore.removeComic(comicToRemove.value.id)
+  notify.show('Komiks bol odstránený')
+}
 </script>
 
 <template>
@@ -26,13 +56,36 @@ const wishlist = computed(() => comicsStore.byStatus('chcem-citat'))
           <p class="wishlist__tagline">{{ comic.tagline }}</p>
         </div>
         <div class="wishlist__actions">
-          <v-btn color="#e3262f" rounded="0" prepend-icon="mdi-book-open-variant"
-            >Začať čítať</v-btn
+          <v-btn
+            color="#e3262f"
+            rounded="0"
+            prepend-icon="mdi-book-open-variant"
+            @click="startReading(comic)"
           >
-          <v-btn variant="text" rounded="0" prepend-icon="mdi-close">Odobrať</v-btn>
+            Začať čítať
+          </v-btn>
+          <v-btn variant="text" rounded="0" prepend-icon="mdi-close" @click="askRemove(comic)">
+            Odobrať
+          </v-btn>
         </div>
       </li>
     </ul>
+
+    <EmptyState
+      v-if="wishlist.length === 0"
+      title="Zoznam je prázdny"
+      text="Pridaj komiks so stavom „Chcem čítať“ a zobrazí sa tu."
+    >
+      <v-btn to="/pridat" color="#111" rounded="0">Pridať komiks</v-btn>
+    </EmptyState>
+
+    <ConfirmDialog
+      v-model="confirmOpen"
+      title="Odobrať komiks?"
+      :text="`${comicToRemove?.title ?? ''} sa odstráni z knižnice.`"
+      confirm-label="Odobrať"
+      @confirm="removeComic"
+    />
   </div>
 </template>
 

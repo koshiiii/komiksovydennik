@@ -1,42 +1,5 @@
-// Typy a vzorové dáta.
-// sampleComics a sampleDiary slúžia len ako počiatočný obsah Pinia store (src/stores).
-
-export type ReadingStatus = 'citam' | 'precitane' | 'chcem-citat' | 'odlozene'
-
-export interface Comic {
-  id: string
-  title: string
-  authors: string
-  publisher: string
-  year: number
-  totalIssues: number
-  readIssues: number
-  unit: 'čísel' | 'zväzkov'
-  status: ReadingStatus
-  rating: number
-  /** farba vygenerovanej obálky */
-  color: string
-  /** farba textu na obálke */
-  ink: string
-  /** voliteľný odkaz na skutočnú obálku */
-  coverUrl?: string
-  tagline: string
-}
-
-export interface DiaryEntry {
-  id: string
-  comicId: string
-  title: string
-  date: string
-  note: string
-}
-
-export const STATUS_LABELS: Record<ReadingStatus, string> = {
-  citam: 'Čítam',
-  precitane: 'Prečítané',
-  'chcem-citat': 'Chcem čítať',
-  odlozene: 'Odložené',
-}
+// Vzorové dáta – slúžia len ako počiatočný obsah Pinia store (src/stores).
+import type { Comic, DiaryEntry } from '@/types/comic'
 
 export const sampleComics: Comic[] = [
   {

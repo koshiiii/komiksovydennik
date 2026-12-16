@@ -3,10 +3,13 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import SectionTitle from '@/components/SectionTitle.vue'
 import ComicForm from '@/components/ComicForm.vue'
-import { useComicsStore, type ComicFormData } from '@/stores/comics'
+import { useComicsStore } from '@/stores/comics'
+import { useNotifyStore } from '@/stores/notify'
+import type { ComicFormData } from '@/types/comic'
 
 const router = useRouter()
 const comicsStore = useComicsStore()
+const notify = useNotifyStore()
 
 // Prázdny formulár s predvolenými hodnotami
 const form = ref<ComicFormData>({
@@ -24,6 +27,7 @@ const form = ref<ComicFormData>({
 
 function save() {
   const comic = comicsStore.addComic(form.value)
+  notify.show(`${comic.title} bol pridaný do knižnice`)
   router.push(`/komiks/${comic.id}`)
 }
 </script>

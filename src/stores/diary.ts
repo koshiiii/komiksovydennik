@@ -1,6 +1,7 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
-import { sampleDiary, type DiaryEntry } from '@/data/comics'
+import { sampleDiary } from '@/data/comics'
+import type { DiaryEntry } from '@/types/comic'
 
 // Store s denníkom čítania – zoznam záznamov, ktoré sa ukladajú do localStorage
 export const useDiaryStore = defineStore(

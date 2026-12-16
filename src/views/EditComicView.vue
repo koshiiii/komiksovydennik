@@ -3,11 +3,14 @@ import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import SectionTitle from '@/components/SectionTitle.vue'
 import ComicForm from '@/components/ComicForm.vue'
-import { useComicsStore, type ComicFormData } from '@/stores/comics'
+import { useComicsStore } from '@/stores/comics'
+import { useNotifyStore } from '@/stores/notify'
+import type { ComicFormData } from '@/types/comic'
 
 const route = useRoute()
 const router = useRouter()
 const comicsStore = useComicsStore()
+const notify = useNotifyStore()
 
 const id = String(route.params.id)
 const comic = comicsStore.findById(id)
@@ -33,6 +36,7 @@ const form = ref<ComicFormData | null>(
 function save() {
   if (!form.value) return
   comicsStore.updateComic(id, form.value)
+  notify.show('Zmeny boli uložené')
   router.push(`/komiks/${id}`)
 }
 </script>

@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { navLinks } from '@/data/navigation'
+import SearchDialog from './SearchDialog.vue'
 
 const menuOpen = ref(false)
+const searchOpen = ref(false)
 </script>
 
 <template>
@@ -35,7 +37,13 @@ const menuOpen = ref(false)
     </nav>
 
     <div class="app-header__actions">
-      <v-btn icon="mdi-magnify" variant="text" density="comfortable" aria-label="Hľadať" />
+      <v-btn
+        icon="mdi-magnify"
+        variant="text"
+        density="comfortable"
+        aria-label="Hľadať"
+        @click="searchOpen = true"
+      />
       <v-btn
         class="app-header__burger"
         :icon="menuOpen ? 'mdi-close' : 'mdi-menu'"
@@ -46,6 +54,8 @@ const menuOpen = ref(false)
         @click="menuOpen = !menuOpen"
       />
     </div>
+
+    <SearchDialog v-model="searchOpen" />
   </header>
 </template>
 

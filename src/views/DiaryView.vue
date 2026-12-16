@@ -5,8 +5,11 @@ import DiaryEntryDialog from '@/components/DiaryEntryDialog.vue'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
 import { ref } from 'vue'
 import { useDiaryStore } from '@/stores/diary'
+import { useNotifyStore } from '@/stores/notify'
+import EmptyState from '@/components/EmptyState.vue'
 
 const diaryStore = useDiaryStore()
+const notify = useNotifyStore()
 
 const dialogOpen = ref(false)
 const entryToDelete = ref<string | null>(null)
@@ -14,6 +17,7 @@ const confirmOpen = ref(false)
 
 function addEntry(comicId: string, title: string, note: string) {
   diaryStore.addEntry(comicId, title, note)
+  notify.show('Záznam bol pridaný')
 }
 
 function askRemove(id: string) {
@@ -22,7 +26,9 @@ function askRemove(id: string) {
 }
 
 function removeEntry() {
-  if (entryToDelete.value) diaryStore.removeEntry(entryToDelete.value)
+  if (!entryToDelete.value) return
+  diaryStore.removeEntry(entryToDelete.value)
+  notify.show('Záznam bol zmazaný')
 }
 </script>
 
@@ -58,6 +64,13 @@ function removeEntry() {
         @remove="askRemove"
       />
     </div>
+
+    <EmptyState
+      v-if="diaryStore.count === 0"
+      icon="mdi-notebook-outline"
+      title="Denník je prázdny"
+      text="Pridaj prvý záznam o tom, čo si prečítal."
+    />
 
     <DiaryEntryDialog v-model="dialogOpen" @save="addEntry" />
     <ConfirmDialog

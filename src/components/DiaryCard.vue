@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { DiaryEntry } from '@/data/comics'
+import type { DiaryEntry } from '@/types/comic'
 import { useComicsStore } from '@/stores/comics'
 
 const props = withDefaults(

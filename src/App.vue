@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import AppHeader from '@/components/AppHeader.vue'
 import AppFooter from '@/components/AppFooter.vue'
+import { useNotifyStore } from '@/stores/notify'
+
+const notify = useNotifyStore()
 </script>
 
 <template>
@@ -12,6 +15,10 @@ import AppFooter from '@/components/AppFooter.vue'
       </main>
       <AppFooter />
     </div>
+
+    <v-snackbar v-model="notify.visible" :timeout="2500" color="#111" rounded="0">
+      {{ notify.message }}
+    </v-snackbar>
   </v-app>
 </template>
 

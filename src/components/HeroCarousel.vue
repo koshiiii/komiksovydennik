@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import ComicCover from './ComicCover.vue'
-import type { Comic } from '@/data/comics'
+import type { Comic } from '@/types/comic'
 
 const props = defineProps<{
   comics: Comic[]
@@ -109,7 +109,10 @@ function next() {
 
 .hero__kicker {
   display: block;
-  font-size: 34px;
+  margin-bottom: 6px;
+  font: 800 28px var(--kd-font-heading);
+  text-transform: uppercase;
+  letter-spacing: 1px;
   color: var(--kd-accent);
 }
 
