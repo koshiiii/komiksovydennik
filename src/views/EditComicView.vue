@@ -15,7 +15,6 @@ const notify = useNotifyStore()
 const id = String(route.params.id)
 const comic = comicsStore.findById(id)
 
-// Do formulára skopírujeme aktuálne údaje komiksu
 const form = ref<ComicFormData | null>(
   comic
     ? {
@@ -43,7 +42,7 @@ function save() {
 
 <template>
   <div class="edit-comic kd-container">
-    <SectionTitle title="upraviť komiks" level="h1" :subtitle="comic?.title" />
+    <SectionTitle title="Upraviť komiks" level="h1" :subtitle="comic?.title" />
     <ComicForm
       v-if="form"
       v-model="form"

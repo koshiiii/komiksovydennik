@@ -1,5 +1,3 @@
-// Dátové typy aplikácie na jednom mieste
-
 export type ReadingStatus = 'citam' | 'precitane' | 'chcem-citat' | 'odlozene'
 
 export interface Comic {
@@ -13,16 +11,12 @@ export interface Comic {
   unit: 'čísel' | 'zväzkov'
   status: ReadingStatus
   rating: number
-  /** farba vygenerovanej obálky */
   color: string
-  /** farba textu na obálke */
   ink: string
-  /** voliteľný odkaz na skutočnú obálku */
   coverUrl?: string
   tagline: string
 }
 
-// Údaje, ktoré používateľ vyplní vo formulári (zvyšok doplní store)
 export type ComicFormData = Omit<Comic, 'id' | 'readIssues' | 'rating' | 'ink'>
 
 export interface DiaryEntry {

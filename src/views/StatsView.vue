@@ -1,12 +1,40 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import SectionTitle from '@/components/SectionTitle.vue'
-import StatCard from '@/components/StatCard.vue'
-import { useComicStats } from '@/composables/useComicStats'
+import { useComicsStore } from '@/stores/comics'
+import { useDiaryStore } from '@/stores/diary'
 import { useSettingsStore } from '@/stores/settings'
 
-const { issuesRead, finishedCount, diaryCount, averageRating, publishers } = useComicStats()
+const comicsStore = useComicsStore()
+const diaryStore = useDiaryStore()
 const settings = useSettingsStore()
+
+const finishedCount = computed(() => comicsStore.byStatus('precitane').length)
+
+const averageRating = computed(() => {
+  const rated = comicsStore.comics.filter((comic) => comic.rating > 0)
+  if (rated.length === 0) return '–'
+  const sum = rated.reduce((total, comic) => total + comic.rating, 0)
+  return (sum / rated.length).toFixed(1)
+})
+
+const cards = computed(() => [
+  { value: comicsStore.issuesRead, label: 'Prečítaných čísel', icon: 'mdi-book-open-page-variant' },
+  { value: finishedCount.value, label: 'Dočítaných sérií', icon: 'mdi-check-decagram' },
+  { value: averageRating.value, label: 'Priemerné hodnotenie', icon: 'mdi-star' },
+  { value: diaryStore.count, label: 'Záznamov v denníku', icon: 'mdi-notebook-outline' },
+])
+
+const publishers = computed(() => {
+  const counts = new Map<string, number>()
+  for (const comic of comicsStore.comics) {
+    counts.set(comic.publisher, (counts.get(comic.publisher) ?? 0) + 1)
+  }
+  const max = Math.max(1, ...counts.values())
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([name, count]) => ({ name, count, width: `${(count / max) * 100}%` }))
+})
 
 const year = new Date().getFullYear()
 const goalPercent = computed(() => Math.min(100, (finishedCount.value / settings.yearlyGoal) * 100))
@@ -15,13 +43,14 @@ const remaining = computed(() => Math.max(0, settings.yearlyGoal - finishedCount
 
 <template>
   <div class="stats kd-container">
-    <SectionTitle title="štatistiky" level="h1" subtitle="Ako ti ide čítanie" />
+    <SectionTitle title="Štatistiky" level="h1" subtitle="Ako ti ide čítanie" />
 
     <div class="stats__cards">
-      <StatCard :value="issuesRead" label="Prečítaných čísel" icon="mdi-book-open-page-variant" />
-      <StatCard :value="finishedCount" label="Dočítaných sérií" icon="mdi-check-decagram" />
-      <StatCard :value="averageRating" label="Priemerné hodnotenie" icon="mdi-star" />
-      <StatCard :value="diaryCount" label="Záznamov v denníku" icon="mdi-notebook-outline" />
+      <div v-for="card in cards" :key="card.label" class="stat-card">
+        <v-icon :icon="card.icon" size="28" class="stat-card__icon" />
+        <div class="stat-card__value">{{ card.value }}</div>
+        <div class="stat-card__label">{{ card.label }}</div>
+      </div>
     </div>
 
     <div class="stats__panels">
@@ -33,7 +62,7 @@ const remaining = computed(() => Math.max(0, settings.yearlyGoal - finishedCount
             size="150"
             width="14"
             color="#e3262f"
-            bg-color="#e2e2e2"
+            bg-color="track"
           >
             <span class="stats__goal-value">{{ finishedCount }}/{{ settings.yearlyGoal }}</span>
           </v-progress-circular>
@@ -52,7 +81,7 @@ const remaining = computed(() => Math.max(0, settings.yearlyGoal - finishedCount
           :max="50"
           :step="1"
           thumb-label
-          color="#111"
+          color="primary"
           hide-details
         />
       </section>
@@ -161,5 +190,30 @@ const remaining = computed(() => Math.max(0, settings.yearlyGoal - finishedCount
 .stats__bar-count {
   font-weight: 700;
   text-align: right;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px;
+  background: var(--kd-gray-50);
+  border-top: 4px solid var(--kd-black);
+}
+
+.stat-card__icon {
+  color: var(--kd-accent);
+}
+
+.stat-card__value {
+  font: 52px/1 var(--kd-font-comic);
+  letter-spacing: 1px;
+}
+
+.stat-card__label {
+  font: 700 13px var(--kd-font-heading);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--kd-text-soft);
 }
 </style>

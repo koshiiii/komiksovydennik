@@ -4,7 +4,7 @@
       <span class="not-found__code">404</span>
       <span class="not-found__text">Ups! Táto strana z komiksu chýba.</span>
     </div>
-    <v-btn to="/" color="#111" rounded="0" size="large">Späť na prehľad</v-btn>
+    <v-btn to="/" color="primary" rounded="0" size="large">Späť na prehľad</v-btn>
   </div>
 </template>
 
@@ -24,9 +24,10 @@
   flex-direction: column;
   gap: 8px;
   padding: 32px 48px;
-  border: 4px solid var(--kd-black);
+  border: 4px solid #111111;
   border-radius: 40px;
   background: var(--kd-yellow);
+  color: #111111;
 }
 
 .not-found__code {

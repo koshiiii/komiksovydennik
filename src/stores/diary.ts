@@ -3,7 +3,6 @@ import { defineStore } from 'pinia'
 import { sampleDiary } from '@/data/comics'
 import type { DiaryEntry } from '@/types/comic'
 
-// Store s denníkom čítania – zoznam záznamov, ktoré sa ukladajú do localStorage
 export const useDiaryStore = defineStore(
   'diary',
   () => {
@@ -11,12 +10,10 @@ export const useDiaryStore = defineStore(
 
     const count = computed(() => entries.value.length)
 
-    // Záznamy jedného komiksu (napr. pre detail komiksu)
     function entriesForComic(comicId: string): DiaryEntry[] {
       return entries.value.filter((entry) => entry.comicId === comicId)
     }
 
-    // Pridá nový záznam na začiatok zoznamu (najnovší je hore)
     function addEntry(comicId: string, title: string, note = '') {
       entries.value.unshift({
         id: Date.now().toString(),
@@ -35,7 +32,6 @@ export const useDiaryStore = defineStore(
       entries.value = entries.value.filter((entry) => entry.id !== id)
     }
 
-    // Pri zmazaní komiksu zmažeme aj jeho záznamy
     function removeEntriesForComic(comicId: string) {
       entries.value = entries.value.filter((entry) => entry.comicId !== comicId)
     }
@@ -44,7 +40,7 @@ export const useDiaryStore = defineStore(
   },
   {
     persist: {
-      key: 'komiksovy-dennik:diary',
+      key: 'komiksovy-dennik:diary-v2',
       pick: ['entries'],
     },
   },

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import type { DiaryEntry } from '@/types/comic'
 import { useComicsStore } from '@/stores/comics'
 
@@ -18,6 +18,9 @@ const emit = defineEmits<{
 
 const comicsStore = useComicsStore()
 const comic = computed(() => comicsStore.findById(props.entry.comicId))
+
+const imageFailed = ref(false)
+const showCover = computed(() => !!comic.value?.coverUrl && !imageFailed.value)
 </script>
 
 <template>
@@ -25,12 +28,21 @@ const comic = computed(() => comicsStore.findById(props.entry.comicId))
     <RouterLink :to="`/komiks/${entry.comicId}`" class="diary-card__link">
       <div
         class="diary-card__banner"
+        :class="{ 'diary-card__banner--cover': showCover }"
         :style="{ backgroundColor: comic?.color, color: comic?.ink }"
         aria-hidden="true"
       >
         <div class="diary-card__dots kd-halftone"></div>
         <span class="diary-card__badge">{{ comic?.publisher }}</span>
         <span class="diary-card__banner-title">{{ comic?.title }}</span>
+        <img
+          v-if="showCover"
+          :src="comic?.coverUrl"
+          alt=""
+          class="diary-card__cover"
+          loading="lazy"
+          @error="imageFailed = true"
+        />
       </div>
       <div class="diary-card__body">
         <h3 class="diary-card__title">{{ entry.title }}</h3>
@@ -113,6 +125,41 @@ const comic = computed(() => comicsStore.findById(props.entry.comicId))
   transform: scale(1.05);
 }
 
+.diary-card__banner--cover {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.diary-card__banner--cover .diary-card__banner-title {
+  flex: 1;
+  min-width: 0;
+  margin-top: 18px;
+  font-size: 30px;
+  text-align: left;
+}
+
+.diary-card--large .diary-card__banner--cover .diary-card__banner-title {
+  font-size: 48px;
+}
+
+.diary-card__cover {
+  position: relative;
+  height: 82%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  transform: rotate(4deg);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.diary-card__link:hover .diary-card__cover {
+  transform: rotate(0deg) scale(1.04);
+}
+
+.diary-card__link:hover .diary-card__banner--cover .diary-card__banner-title {
+  transform: none;
+}
+
 .diary-card__body {
   padding: 18px 16px 24px;
 }
@@ -133,11 +180,17 @@ const comic = computed(() => comicsStore.findById(props.entry.comicId))
   margin-top: 10px;
   font-size: 14px;
   letter-spacing: 0.5px;
-  color: #444;
+  color: var(--kd-text-soft);
 }
 .diary-card__remove {
   position: absolute;
-  top: 10px;
   right: 10px;
+  bottom: 10px;
+}
+
+@media (max-width: 600px) {
+  .diary-card--large .diary-card__banner--cover .diary-card__banner-title {
+    font-size: 30px;
+  }
 }
 </style>

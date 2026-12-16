@@ -1,24 +1,44 @@
 <script setup lang="ts">
+import { computed, ref } from 'vue'
 import SectionTitle from '@/components/SectionTitle.vue'
 import DiaryCard from '@/components/DiaryCard.vue'
-import DiaryEntryDialog from '@/components/DiaryEntryDialog.vue'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
-import { ref } from 'vue'
+import EmptyState from '@/components/EmptyState.vue'
+import { useComicsStore } from '@/stores/comics'
 import { useDiaryStore } from '@/stores/diary'
 import { useNotifyStore } from '@/stores/notify'
-import EmptyState from '@/components/EmptyState.vue'
 
+const comicsStore = useComicsStore()
 const diaryStore = useDiaryStore()
 const notify = useNotifyStore()
 
 const dialogOpen = ref(false)
-const entryToDelete = ref<string | null>(null)
-const confirmOpen = ref(false)
+const comicId = ref<string | null>(null)
+const title = ref('')
+const note = ref('')
 
-function addEntry(comicId: string, title: string, note: string) {
-  diaryStore.addEntry(comicId, title, note)
+const comicOptions = computed(() =>
+  comicsStore.comics.map((comic) => ({ value: comic.id, title: comic.title })),
+)
+
+const canSave = computed(() => !!comicId.value && title.value.trim() !== '')
+
+function openDialog() {
+  comicId.value = null
+  title.value = ''
+  note.value = ''
+  dialogOpen.value = true
+}
+
+function addEntry() {
+  if (!comicId.value) return
+  diaryStore.addEntry(comicId.value, title.value.trim(), note.value.trim())
+  dialogOpen.value = false
   notify.show('Záznam bol pridaný')
 }
+
+const entryToDelete = ref<string | null>(null)
+const confirmOpen = ref(false)
 
 function askRemove(id: string) {
   entryToDelete.value = id
@@ -35,19 +55,19 @@ function removeEntry() {
 <template>
   <div class="diary kd-container">
     <SectionTitle
-      title="denník čítania"
+      title="Denník čítania"
       level="h1"
       subtitle="Všetko, čo si prečítal, pekne po dňoch"
     />
 
     <div class="diary__actions">
       <v-btn
-        color="#111"
+        color="primary"
         rounded="0"
         size="large"
         prepend-icon="mdi-plus"
         class="diary__add"
-        @click="dialogOpen = true"
+        @click="openDialog"
       >
         Nový záznam
       </v-btn>
@@ -72,7 +92,23 @@ function removeEntry() {
       text="Pridaj prvý záznam o tom, čo si prečítal."
     />
 
-    <DiaryEntryDialog v-model="dialogOpen" @save="addEntry" />
+    <v-dialog v-model="dialogOpen" max-width="520">
+      <v-card rounded="0" class="entry-dialog">
+        <v-card-title class="entry-dialog__title">Nový záznam</v-card-title>
+        <v-card-text>
+          <v-select v-model="comicId" :items="comicOptions" label="Komiks" />
+          <v-text-field v-model="title" label="Čo si prečítal" placeholder="napr. Čísla 5 – 8" />
+          <v-textarea v-model="note" label="Poznámka (nepovinné)" rows="2" auto-grow />
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer />
+          <v-btn variant="text" rounded="0" @click="dialogOpen = false">Zrušiť</v-btn>
+          <v-btn color="primary" variant="flat" rounded="0" :disabled="!canSave" @click="addEntry">
+            Uložiť
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
     <ConfirmDialog
       v-model="confirmOpen"
       title="Zmazať záznam?"
@@ -128,5 +164,13 @@ function removeEntry() {
   .diary__grid {
     grid-template-columns: 1fr;
   }
+}
+
+.entry-dialog {
+  padding: 8px;
+}
+
+.entry-dialog__title {
+  font: 800 22px var(--kd-font-heading);
 }
 </style>

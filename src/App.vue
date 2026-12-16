@@ -1,9 +1,19 @@
 <script setup lang="ts">
+import { watchEffect } from 'vue'
+import { useTheme } from 'vuetify'
 import AppHeader from '@/components/AppHeader.vue'
 import AppFooter from '@/components/AppFooter.vue'
 import { useNotifyStore } from '@/stores/notify'
+import { useSettingsStore } from '@/stores/settings'
 
 const notify = useNotifyStore()
+const settings = useSettingsStore()
+const theme = useTheme()
+
+watchEffect(() => {
+  theme.change(settings.theme)
+  document.documentElement.dataset.theme = settings.theme
+})
 </script>
 
 <template>

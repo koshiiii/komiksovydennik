@@ -9,7 +9,6 @@ const emit = defineEmits<{
   confirm: []
 }>()
 
-// v-model – či je dialóg otvorený
 const open = defineModel<boolean>({ default: false })
 
 function confirm() {

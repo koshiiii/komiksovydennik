@@ -13,7 +13,7 @@ const projectLinks = [{ href: `${repoUrl}/issues`, label: 'Nahlásiť chybu' }]
       <section class="app-footer__brand">
         <RouterLink to="/" class="app-footer__logo" aria-label="Komiksový denník – domov">
           <svg class="app-footer__mark" viewBox="0 0 40 40" aria-hidden="true">
-            <path d="M4 6h32v22H18l-8 8v-8H4z" fill="#111" />
+            <path d="M4 6h32v22H18l-8 8v-8H4z" fill="currentColor" />
             <path d="M11 13h18M11 19h12" stroke="#ffd23f" stroke-width="3" stroke-linecap="round" />
           </svg>
           <span class="app-footer__wordmark">
@@ -51,8 +51,8 @@ const projectLinks = [{ href: `${repoUrl}/issues`, label: 'Nahlásiť chybu' }]
 <style scoped>
 .app-footer {
   margin-top: auto;
-  background: #f2f2f2;
-  color: #333;
+  background: var(--kd-footer-bg);
+  color: var(--kd-text-soft);
 }
 
 .app-footer__inner {
@@ -96,7 +96,7 @@ const projectLinks = [{ href: `${repoUrl}/issues`, label: 'Nahlásiť chybu' }]
 
 .app-footer__column {
   padding: 12px 24px;
-  border-left: 1px solid #d4d4d4;
+  border-left: 1px solid var(--kd-gray-200);
 }
 
 .app-footer__list {
@@ -114,7 +114,7 @@ const projectLinks = [{ href: `${repoUrl}/issues`, label: 'Nahlásiť chybu' }]
   font-size: 15px;
   letter-spacing: 0.6px;
   text-decoration: none;
-  color: #444;
+  color: var(--kd-text-soft);
 }
 
 .app-footer__link:hover,

@@ -9,7 +9,6 @@ defineProps<{
   label: string
 }>()
 
-// v-model – rodič dostane vybranú hodnotu
 const model = defineModel<string>({ required: true })
 </script>
 
@@ -46,7 +45,7 @@ const model = defineModel<string>({ required: true })
   font: 700 13px var(--kd-font-heading);
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: #333;
+  color: var(--kd-text-soft);
   cursor: pointer;
 }
 

@@ -3,8 +3,6 @@ import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import ComicCover from '@/components/ComicCover.vue'
 import ReadingProgress from '@/components/ReadingProgress.vue'
-import StarRating from '@/components/StarRating.vue'
-import IssueGrid from '@/components/IssueGrid.vue'
 import DiaryCard from '@/components/DiaryCard.vue'
 import FilterTabs from '@/components/FilterTabs.vue'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
@@ -26,7 +24,6 @@ const entries = computed(() => diaryStore.entriesForComic(id.value))
 
 const statusTabs = Object.entries(STATUS_LABELS).map(([value, label]) => ({ value, label }))
 
-// v-model na stav a hodnotenie – čítanie zo store, zápis cez akciu store
 const status = computed({
   get: () => comic.value?.status ?? '',
   set: (value: string) => comicsStore.setStatus(id.value, value as ReadingStatus),
@@ -37,11 +34,17 @@ const rating = computed({
   set: (value: number) => comicsStore.setRating(id.value, value),
 })
 
+const issues = computed(() =>
+  Array.from({ length: comic.value?.totalIssues ?? 0 }, (_, index) => ({
+    number: index + 1,
+    isRead: index < (comic.value?.readIssues ?? 0),
+  })),
+)
+
 const isFinished = computed(
   () => !!comic.value && comic.value.readIssues >= comic.value.totalIssues,
 )
 
-// Zmena počtu prečítaných čísel + záznam do denníka, ak pribudlo
 function changeProgress(newRead: number) {
   if (!comic.value) return
   const oldRead = comic.value.readIssues
@@ -58,7 +61,6 @@ function readNextIssue() {
   if (comic.value) changeProgress(comic.value.readIssues + 1)
 }
 
-// Klik na číslo: neprečítané → prečítané všetky po toto číslo, prečítané → vrátime sa pred neho
 function toggleIssue(issue: number) {
   if (!comic.value) return
   changeProgress(issue <= comic.value.readIssues ? issue - 1 : issue)
@@ -120,7 +122,6 @@ function deleteComic() {
         <p class="detail__meta">{{ comic.publisher }} · {{ comic.year }}</p>
         <h1 class="detail__title">{{ comic.title }}</h1>
         <p class="detail__authors">{{ comic.authors }}</p>
-        <p class="detail__tagline">{{ comic.tagline }}</p>
 
         <div class="detail__controls">
           <FilterTabs
@@ -129,7 +130,17 @@ function deleteComic() {
             label="Stav čítania"
             class="detail__status"
           />
-          <StarRating v-model="rating" />
+          <v-rating
+            v-model="rating"
+            size="28"
+            length="5"
+            density="compact"
+            color="#c9c9c9"
+            active-color="#e3262f"
+            empty-icon="mdi-star-outline"
+            full-icon="mdi-star"
+            :aria-label="`Hodnotenie ${rating} z 5`"
+          />
         </div>
 
         <section class="detail__box">
@@ -145,7 +156,20 @@ function deleteComic() {
 
         <section class="detail__section">
           <h2 class="detail__heading">{{ comic.unit === 'čísel' ? 'Čísla' : 'Zväzky' }}</h2>
-          <IssueGrid :total="comic.totalIssues" :read="comic.readIssues" @toggle="toggleIssue" />
+          <ul class="issue-grid" aria-label="Čísla komiksu">
+            <li v-for="issue in issues" :key="issue.number">
+              <button
+                type="button"
+                class="issue-grid__issue"
+                :class="{ 'issue-grid__issue--read': issue.isRead }"
+                :aria-pressed="issue.isRead"
+                :aria-label="`Číslo ${issue.number}${issue.isRead ? ', prečítané' : ''}`"
+                @click="toggleIssue(issue.number)"
+              >
+                {{ issue.number }}
+              </button>
+            </li>
+          </ul>
         </section>
 
         <section class="detail__section">
@@ -164,7 +188,7 @@ function deleteComic() {
 
     <div v-else class="detail__missing">
       <h1 class="detail__title">Komiks sa nenašiel</h1>
-      <v-btn to="/kniznica" color="#111" rounded="0">Späť do knižnice</v-btn>
+      <v-btn to="/kniznica" color="primary" rounded="0">Späť do knižnice</v-btn>
     </div>
 
     <ConfirmDialog
@@ -191,7 +215,7 @@ function deleteComic() {
   letter-spacing: 1.2px;
   text-transform: uppercase;
   text-decoration: none;
-  color: #333;
+  color: var(--kd-text-soft);
 }
 
 .detail__layout {
@@ -246,13 +270,7 @@ function deleteComic() {
 .detail__authors {
   margin: 10px 0 0;
   font-size: 16px;
-  color: #444;
-}
-
-.detail__tagline {
-  margin: 16px 0 0;
-  font: 700 18px/1.4 var(--kd-font-heading);
-  text-transform: uppercase;
+  color: var(--kd-text-soft);
 }
 
 .detail__controls {
@@ -281,7 +299,7 @@ function deleteComic() {
 .detail__bookmark {
   margin: 14px 0 0;
   font-size: 15px;
-  color: #444;
+  color: var(--kd-text-soft);
 }
 
 .detail__section {
@@ -305,5 +323,34 @@ function deleteComic() {
   align-items: flex-start;
   gap: 24px;
   padding: 48px 0;
+}
+
+.issue-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.issue-grid__issue {
+  width: 100%;
+  height: 40px;
+  border: 1px solid var(--kd-gray-200);
+  background: var(--kd-white);
+  font: 600 12px var(--kd-font-body);
+  color: var(--kd-text-soft);
+  cursor: pointer;
+}
+
+.issue-grid__issue:hover {
+  border-color: var(--kd-black);
+}
+
+.issue-grid__issue--read {
+  background: var(--kd-issue-read-bg);
+  border-color: var(--kd-issue-read-bg);
+  color: var(--kd-issue-read-text);
 }
 </style>

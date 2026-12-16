@@ -14,7 +14,6 @@ withDefaults(
     <v-icon :icon="icon" size="48" class="empty-state__icon" />
     <p class="empty-state__title">{{ title }}</p>
     <p v-if="text" class="empty-state__text">{{ text }}</p>
-    <!-- sem môže rodič vložiť napr. tlačidlo -->
     <slot />
   </div>
 </template>

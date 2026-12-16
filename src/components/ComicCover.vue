@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import type { Comic } from '@/types/comic'
 
 const props = withDefaults(
@@ -10,7 +10,14 @@ const props = withDefaults(
   { size: 'md' },
 )
 
-// Ak komiks nemá skutočnú obálku, vygenerujeme ju z farieb a názvu
+const imageFailed = ref(false)
+watch(
+  () => props.comic.coverUrl,
+  () => (imageFailed.value = false),
+)
+
+const showImage = computed(() => !!props.comic.coverUrl && !imageFailed.value)
+
 const coverStyle = computed(() => ({
   backgroundColor: props.comic.color,
   color: props.comic.ink,
@@ -20,10 +27,12 @@ const coverStyle = computed(() => ({
 <template>
   <figure class="comic-cover" :class="`comic-cover--${size}`" :style="coverStyle">
     <img
-      v-if="comic.coverUrl"
+      v-if="showImage"
       :src="comic.coverUrl"
       :alt="`Obálka komiksu ${comic.title}`"
       class="comic-cover__image"
+      loading="lazy"
+      @error="imageFailed = true"
     />
     <template v-else>
       <div class="comic-cover__dots kd-halftone" aria-hidden="true"></div>

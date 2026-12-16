@@ -11,7 +11,6 @@ const router = useRouter()
 const comicsStore = useComicsStore()
 const notify = useNotifyStore()
 
-// Prázdny formulár s predvolenými hodnotami
 const form = ref<ComicFormData>({
   title: '',
   authors: '',
@@ -34,7 +33,7 @@ function save() {
 
 <template>
   <div class="add-comic kd-container">
-    <SectionTitle title="pridať komiks" level="h1" subtitle="Vyplň údaje o novom komikse" />
+    <SectionTitle title="Pridať komiks" level="h1" subtitle="Vyplň údaje o novom komikse" />
     <ComicForm
       v-model="form"
       submit-label="Pridať do knižnice"

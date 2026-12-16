@@ -3,7 +3,6 @@ import { defineStore } from 'pinia'
 import { sampleComics } from '@/data/comics'
 import type { Comic, ComicFormData, ReadingStatus } from '@/types/comic'
 
-// Na tmavej obálke biely text, na svetlej čierny
 export function inkFor(color: string): string {
   const r = parseInt(color.slice(1, 3), 16)
   const g = parseInt(color.slice(3, 5), 16)
@@ -12,18 +11,11 @@ export function inkFor(color: string): string {
   return brightness > 150 ? '#111111' : '#ffffff'
 }
 
-/**
- * Store s knižnicou komiksov.
- * Stav sa vďaka pinia-plugin-persistedstate ukladá do localStorage,
- * takže po obnovení stránky sa nič nestratí.
- */
 export const useComicsStore = defineStore(
   'comics',
   () => {
-    // Pri prvom spustení naplníme knižnicu vzorovými komiksami
     const comics = ref<Comic[]>(structuredClone(sampleComics))
 
-    // --- getters ---
     const count = computed(() => comics.value.length)
 
     const readingNow = computed(() => comics.value.filter((comic) => comic.status === 'citam'))
@@ -42,7 +34,6 @@ export const useComicsStore = defineStore(
       return comics.value.filter((comic) => comic.status === status)
     }
 
-    // --- actions ---
     function addComic(data: ComicFormData): Comic {
       const comic: Comic = {
         ...data,
@@ -59,7 +50,6 @@ export const useComicsStore = defineStore(
       const comic = findById(id)
       if (!comic) return
       Object.assign(comic, data, { ink: inkFor(data.color) })
-      // ak sa zmenší počet čísel, prečítané nesmú byť viac ako všetky
       comic.readIssues = Math.min(comic.readIssues, comic.totalIssues)
     }
 
@@ -67,7 +57,6 @@ export const useComicsStore = defineStore(
       comics.value = comics.value.filter((comic) => comic.id !== id)
     }
 
-    // Nastaví počet prečítaných čísel a podľa neho aj stav čítania
     function setReadIssues(id: string, readIssues: number) {
       const comic = findById(id)
       if (!comic) return
@@ -112,7 +101,7 @@ export const useComicsStore = defineStore(
   },
   {
     persist: {
-      key: 'komiksovy-dennik:comics',
+      key: 'komiksovy-dennik:comics-v2',
       pick: ['comics'],
     },
   },

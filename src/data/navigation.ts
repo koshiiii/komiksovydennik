@@ -1,4 +1,3 @@
-// Odkazy hlavného menu – používa ich hlavička aj päta stránky
 export interface NavLink {
   to: string
   label: string

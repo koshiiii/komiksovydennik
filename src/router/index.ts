@@ -1,7 +1,6 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
 
-// Hash history (#/) – na GitHub Pages funguje aj refresh podstránky bez 404
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: [

@@ -21,7 +21,6 @@ function startReading(comic: Comic) {
   notify.show(`${comic.title} sa presunul medzi práve čítané`)
 }
 
-// Odobratie komiksu – najprv sa opýtame cez ConfirmDialog
 const comicToRemove = ref<Comic | null>(null)
 const confirmOpen = ref(false)
 
@@ -40,7 +39,7 @@ function removeComic() {
 
 <template>
   <div class="wishlist kd-container">
-    <SectionTitle title="chcem čítať" level="h1" subtitle="Komiksy, na ktoré sa ešte len chystáš" />
+    <SectionTitle title="Chcem čítať" level="h1" subtitle="Komiksy, na ktoré sa ešte len chystáš" />
 
     <ul class="wishlist__list">
       <li v-for="comic in wishlist" :key="comic.id" class="wishlist__item">
@@ -76,7 +75,7 @@ function removeComic() {
       title="Zoznam je prázdny"
       text="Pridaj komiks so stavom „Chcem čítať“ a zobrazí sa tu."
     >
-      <v-btn to="/pridat" color="#111" rounded="0">Pridať komiks</v-btn>
+      <v-btn to="/pridat" color="primary" rounded="0">Pridať komiks</v-btn>
     </EmptyState>
 
     <ConfirmDialog
@@ -140,7 +139,7 @@ function removeComic() {
 .wishlist__authors {
   margin: 6px 0 0;
   font-size: 14px;
-  color: #444;
+  color: var(--kd-text-soft);
 }
 
 .wishlist__tagline {

@@ -2,9 +2,11 @@
 import { computed, ref } from 'vue'
 import SectionTitle from '@/components/SectionTitle.vue'
 import FilterTabs from '@/components/FilterTabs.vue'
-import ComicTile from '@/components/ComicTile.vue'
+import ComicCover from '@/components/ComicCover.vue'
+import ReadingProgress from '@/components/ReadingProgress.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import { storeToRefs } from 'pinia'
+import { STATUS_LABELS } from '@/types/comic'
 import { useComicsStore } from '@/stores/comics'
 
 const tabs = [
@@ -28,7 +30,6 @@ const activeTab = ref('vsetko')
 const search = ref('')
 const sortBy = ref('nazov')
 
-// 1. filter podľa stavu, 2. hľadanie v názve a autoroch, 3. triedenie
 const filteredComics = computed(() => {
   const text = search.value.trim().toLowerCase()
 
@@ -51,7 +52,7 @@ const filteredComics = computed(() => {
 <template>
   <div class="library kd-container">
     <SectionTitle
-      title="moja knižnica"
+      title="Moja knižnica"
       level="h1"
       :subtitle="`${count} komiksov · ${issuesRead} prečítaných čísel`"
     />
@@ -79,7 +80,7 @@ const filteredComics = computed(() => {
       />
       <v-btn
         to="/pridat"
-        color="#111"
+        color="primary"
         rounded="0"
         size="large"
         prepend-icon="mdi-plus"
@@ -92,7 +93,39 @@ const filteredComics = computed(() => {
     <FilterTabs v-model="activeTab" :tabs="tabs" label="Stav čítania" />
 
     <div class="library__grid">
-      <ComicTile v-for="comic in filteredComics" :key="comic.id" :comic="comic" />
+      <RouterLink
+        v-for="comic in filteredComics"
+        :key="comic.id"
+        :to="`/komiks/${comic.id}`"
+        class="comic-tile"
+      >
+        <div class="comic-tile__cover">
+          <ComicCover :comic="comic" />
+          <span class="comic-tile__status" :class="`comic-tile__status--${comic.status}`">
+            {{ STATUS_LABELS[comic.status] }}
+          </span>
+        </div>
+        <h3 class="comic-tile__title">{{ comic.title }}</h3>
+        <p class="comic-tile__authors">{{ comic.authors }}</p>
+        <ReadingProgress
+          :read="comic.readIssues"
+          :total="comic.totalIssues"
+          :unit="comic.unit"
+          compact
+        />
+        <v-rating
+          :model-value="comic.rating"
+          readonly
+          size="16"
+          length="5"
+          density="compact"
+          color="#c9c9c9"
+          active-color="#e3262f"
+          empty-icon="mdi-star-outline"
+          full-icon="mdi-star"
+          :aria-label="`Hodnotenie ${comic.rating} z 5`"
+        />
+      </RouterLink>
     </div>
     <EmptyState
       v-if="filteredComics.length === 0"
@@ -135,5 +168,60 @@ const filteredComics = computed(() => {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
   gap: 36px 24px;
+}
+
+.comic-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--kd-black);
+}
+
+.comic-tile__cover {
+  position: relative;
+  margin-bottom: 6px;
+  transition: transform 0.15s ease;
+}
+
+.comic-tile:hover .comic-tile__cover {
+  transform: translateY(-4px);
+}
+
+.comic-tile__status {
+  position: absolute;
+  left: 0;
+  top: 40px;
+  padding: 4px 10px;
+  font: 700 11px var(--kd-font-heading);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: #111111;
+  color: #fff;
+}
+
+.comic-tile__status--citam {
+  background: var(--kd-accent);
+}
+
+.comic-tile__status--chcem-citat {
+  background: #fff;
+  color: var(--kd-black);
+}
+
+.comic-tile__status--odlozene {
+  background: #555;
+}
+
+.comic-tile__title {
+  margin: 0;
+  font: 700 16px/1.25 var(--kd-font-heading);
+  text-transform: uppercase;
+}
+
+.comic-tile__authors {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--kd-gray-500);
 }
 </style>

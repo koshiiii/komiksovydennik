@@ -1,17 +1,39 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { navLinks } from '@/data/navigation'
-import SearchDialog from './SearchDialog.vue'
+import ComicCover from './ComicCover.vue'
+import { useComicsStore } from '@/stores/comics'
+import { useSettingsStore } from '@/stores/settings'
 
 const menuOpen = ref(false)
 const searchOpen = ref(false)
+const settings = useSettingsStore()
+
+const comicsStore = useComicsStore()
+const query = ref('')
+
+const results = computed(() => {
+  const text = query.value.trim().toLowerCase()
+  if (!text) return []
+  return comicsStore.comics
+    .filter(
+      (comic) =>
+        comic.title.toLowerCase().includes(text) || comic.authors.toLowerCase().includes(text),
+    )
+    .slice(0, 6)
+})
+
+function openSearch() {
+  query.value = ''
+  searchOpen.value = true
+}
 </script>
 
 <template>
   <header class="app-header kd-container">
     <RouterLink to="/" class="app-header__logo" aria-label="Komiksový denník – domov">
       <svg class="app-header__mark" viewBox="0 0 40 40" aria-hidden="true">
-        <path d="M4 6h32v22H18l-8 8v-8H4z" fill="#111" />
+        <path d="M4 6h32v22H18l-8 8v-8H4z" fill="currentColor" />
         <path d="M11 13h18M11 19h12" stroke="#ffd23f" stroke-width="3" stroke-linecap="round" />
       </svg>
       <span class="app-header__wordmark">
@@ -38,11 +60,18 @@ const searchOpen = ref(false)
 
     <div class="app-header__actions">
       <v-btn
+        :icon="settings.theme === 'dark' ? 'mdi-white-balance-sunny' : 'mdi-weather-night'"
+        variant="text"
+        density="comfortable"
+        :aria-label="settings.theme === 'dark' ? 'Zapnúť svetlý režim' : 'Zapnúť tmavý režim'"
+        @click="settings.toggleTheme()"
+      />
+      <v-btn
         icon="mdi-magnify"
         variant="text"
         density="comfortable"
         aria-label="Hľadať"
-        @click="searchOpen = true"
+        @click="openSearch"
       />
       <v-btn
         class="app-header__burger"
@@ -55,7 +84,38 @@ const searchOpen = ref(false)
       />
     </div>
 
-    <SearchDialog v-model="searchOpen" />
+    <v-dialog v-model="searchOpen" max-width="560">
+      <v-card rounded="0" class="search-dialog">
+        <v-text-field
+          v-model="query"
+          label="Hľadať komiks alebo autora"
+          prepend-inner-icon="mdi-magnify"
+          variant="outlined"
+          rounded="0"
+          hide-details
+          autofocus
+        />
+
+        <ul v-if="results.length" class="search-dialog__results">
+          <li v-for="comic in results" :key="comic.id">
+            <RouterLink
+              :to="`/komiks/${comic.id}`"
+              class="search-dialog__item"
+              @click="searchOpen = false"
+            >
+              <span class="search-dialog__cover">
+                <ComicCover :comic="comic" size="sm" />
+              </span>
+              <span>
+                <span class="search-dialog__title">{{ comic.title }}</span>
+                <span class="search-dialog__authors">{{ comic.authors }}</span>
+              </span>
+            </RouterLink>
+          </li>
+        </ul>
+        <p v-else-if="query.trim()" class="search-dialog__empty">Nič sa nenašlo.</p>
+      </v-card>
+    </v-dialog>
   </header>
 </template>
 
@@ -102,7 +162,7 @@ const searchOpen = ref(false)
   letter-spacing: 1.2px;
   text-transform: uppercase;
   text-decoration: none;
-  color: #333;
+  color: var(--kd-text-soft);
   border-bottom: 3px solid transparent;
 }
 
@@ -150,5 +210,55 @@ const searchOpen = ref(false)
   .app-header__nav--open {
     display: flex;
   }
+}
+
+.search-dialog {
+  padding: 16px;
+}
+
+.search-dialog__results {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.search-dialog__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px;
+  text-decoration: none;
+  color: var(--kd-black);
+}
+
+.search-dialog__item:hover {
+  background: var(--kd-gray-50);
+}
+
+.search-dialog__cover {
+  width: 44px;
+  flex-shrink: 0;
+}
+
+.search-dialog__cover :deep(.comic-cover__top),
+.search-dialog__cover :deep(.comic-cover__title) {
+  display: none;
+}
+
+.search-dialog__title {
+  display: block;
+  font: 700 15px var(--kd-font-heading);
+  text-transform: uppercase;
+}
+
+.search-dialog__authors {
+  display: block;
+  font-size: 13px;
+  color: var(--kd-gray-500);
+}
+
+.search-dialog__empty {
+  margin: 16px 0 4px;
+  color: var(--kd-gray-500);
 }
 </style>
