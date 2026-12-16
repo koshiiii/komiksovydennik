@@ -1,15 +1,22 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import AppHeader from '@/components/AppHeader.vue'
+import AppFooter from '@/components/AppFooter.vue'
+</script>
 
 <template>
   <v-app>
-    <v-app-bar title="Komiksový denník">
-      <v-btn to="/">Domov</v-btn>
-      <v-btn to="/about">O projekte</v-btn>
-    </v-app-bar>
-    <v-main>
-      <v-container>
+    <div class="kd-page">
+      <AppHeader />
+      <main class="kd-main">
         <RouterView />
-      </v-container>
-    </v-main>
+      </main>
+      <AppFooter />
+    </div>
   </v-app>
 </template>
+
+<style scoped>
+.kd-main {
+  flex-grow: 1;
+}
+</style>

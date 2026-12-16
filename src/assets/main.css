@@ -1,0 +1,76 @@
+/* Globálne štýly – farby, písma a spoločné triedy pre celú stránku */
+:root {
+  --kd-black: #111111;
+  --kd-side: #161616;
+  --kd-white: #ffffff;
+  --kd-gray-50: #f5f5f5;
+  --kd-gray-200: #e2e2e2;
+  --kd-gray-500: #6b6b6b;
+  --kd-text: #1a1a1a;
+  --kd-accent: #e3262f;
+  --kd-yellow: #ffd23f;
+
+  --kd-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --kd-font-heading: 'Rubik', 'Inter', sans-serif;
+  --kd-font-comic: 'Bangers', 'Rubik', sans-serif;
+
+  --kd-page-width: 1200px;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--kd-side);
+}
+
+body {
+  font-family: var(--kd-font-body);
+  color: var(--kd-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Vuetify nastavuje vlastné pozadie aplikácie – prebijeme ho */
+.v-application {
+  background: var(--kd-side) !important;
+  font-family: var(--kd-font-body) !important;
+}
+
+a:not(.v-btn) {
+  color: inherit;
+}
+
+/* Biely stĺpec v strede stránky, po stranách tmavé pozadie */
+.kd-page {
+  width: 100%;
+  max-width: var(--kd-page-width);
+  margin: 0 auto;
+  background: var(--kd-white);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.kd-container {
+  padding: 0 32px;
+}
+
+@media (max-width: 700px) {
+  .kd-container {
+    padding: 0 16px;
+  }
+}
+
+/* Halftone bodky – typický komiksový raster */
+.kd-halftone {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.18) 1.2px, transparent 1.5px);
+  background-size: 9px 9px;
+}
+
+.kd-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
