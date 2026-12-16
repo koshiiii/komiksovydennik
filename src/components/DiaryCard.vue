@@ -7,9 +7,14 @@ const props = withDefaults(
   defineProps<{
     entry: DiaryEntry
     large?: boolean
+    removable?: boolean
   }>(),
-  { large: false },
+  { large: false, removable: false },
 )
+
+const emit = defineEmits<{
+  remove: [id: string]
+}>()
 
 const comicsStore = useComicsStore()
 const comic = computed(() => comicsStore.findById(props.entry.comicId))
@@ -32,11 +37,21 @@ const comic = computed(() => comicsStore.findById(props.entry.comicId))
         <time class="diary-card__date">{{ entry.date }}</time>
       </div>
     </RouterLink>
+    <v-btn
+      v-if="removable"
+      class="diary-card__remove"
+      icon="mdi-delete-outline"
+      size="small"
+      variant="flat"
+      aria-label="Zmazať záznam"
+      @click="emit('remove', entry.id)"
+    />
   </article>
 </template>
 
 <style scoped>
 .diary-card {
+  position: relative;
   background: var(--kd-gray-50);
   height: 100%;
 }
@@ -119,5 +134,10 @@ const comic = computed(() => comicsStore.findById(props.entry.comicId))
   font-size: 14px;
   letter-spacing: 0.5px;
   color: #444;
+}
+.diary-card__remove {
+  position: absolute;
+  top: 10px;
+  right: 10px;
 }
 </style>

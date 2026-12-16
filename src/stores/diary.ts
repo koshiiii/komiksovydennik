@@ -34,7 +34,12 @@ export const useDiaryStore = defineStore(
       entries.value = entries.value.filter((entry) => entry.id !== id)
     }
 
-    return { entries, count, entriesForComic, addEntry, removeEntry }
+    // Pri zmazaní komiksu zmažeme aj jeho záznamy
+    function removeEntriesForComic(comicId: string) {
+      entries.value = entries.value.filter((entry) => entry.comicId !== comicId)
+    }
+
+    return { entries, count, entriesForComic, addEntry, removeEntry, removeEntriesForComic }
   },
   {
     persist: {

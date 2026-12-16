@@ -17,12 +17,34 @@ const tabs = [
 const comicsStore = useComicsStore()
 const { comics, count, issuesRead } = storeToRefs(comicsStore)
 
+const sortOptions = [
+  { value: 'nazov', title: 'Podľa názvu' },
+  { value: 'hodnotenie', title: 'Podľa hodnotenia' },
+  { value: 'pokrok', title: 'Podľa pokroku' },
+]
+
 const activeTab = ref('vsetko')
 const search = ref('')
+const sortBy = ref('nazov')
 
-const filteredComics = computed(() =>
-  comics.value.filter((comic) => activeTab.value === 'vsetko' || comic.status === activeTab.value),
-)
+// 1. filter podľa stavu, 2. hľadanie v názve a autoroch, 3. triedenie
+const filteredComics = computed(() => {
+  const text = search.value.trim().toLowerCase()
+
+  const result = comics.value.filter((comic) => {
+    const matchesTab = activeTab.value === 'vsetko' || comic.status === activeTab.value
+    const matchesText =
+      comic.title.toLowerCase().includes(text) || comic.authors.toLowerCase().includes(text)
+    return matchesTab && matchesText
+  })
+
+  return result.sort((a, b) => {
+    if (sortBy.value === 'hodnotenie') return b.rating - a.rating
+    if (sortBy.value === 'pokrok')
+      return b.readIssues / b.totalIssues - a.readIssues / a.totalIssues
+    return a.title.localeCompare(b.title, 'sk')
+  })
+})
 </script>
 
 <template>
@@ -39,6 +61,16 @@ const filteredComics = computed(() =>
         class="library__search"
         label="Hľadať názov alebo autora"
         prepend-inner-icon="mdi-magnify"
+        variant="outlined"
+        density="comfortable"
+        rounded="0"
+        hide-details
+      />
+      <v-select
+        v-model="sortBy"
+        class="library__sort"
+        :items="sortOptions"
+        label="Triediť"
         variant="outlined"
         density="comfortable"
         rounded="0"
@@ -61,6 +93,7 @@ const filteredComics = computed(() =>
     <div class="library__grid">
       <ComicTile v-for="comic in filteredComics" :key="comic.id" :comic="comic" />
     </div>
+    <p v-if="filteredComics.length === 0" class="library__empty">Nenašiel sa žiadny komiks.</p>
   </div>
 </template>
 
@@ -79,6 +112,16 @@ const filteredComics = computed(() =>
 
 .library__search {
   flex: 0 1 420px;
+}
+
+.library__sort {
+  flex: 0 1 220px;
+}
+
+.library__empty {
+  padding: 48px 0;
+  text-align: center;
+  color: var(--kd-gray-500);
 }
 
 .library__add {

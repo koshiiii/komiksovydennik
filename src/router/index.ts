@@ -25,6 +25,12 @@ const router = createRouter({
       meta: { title: 'Detail komiksu' },
     },
     {
+      path: '/komiks/:id/upravit',
+      name: 'edit-comic',
+      component: () => import('@/views/EditComicView.vue'),
+      meta: { title: 'Upraviť komiks' },
+    },
+    {
       path: '/dennik',
       name: 'diary',
       component: () => import('@/views/DiaryView.vue'),

@@ -1,37 +1,72 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import ComicCover from '@/components/ComicCover.vue'
 import ReadingProgress from '@/components/ReadingProgress.vue'
 import StarRating from '@/components/StarRating.vue'
 import IssueGrid from '@/components/IssueGrid.vue'
 import DiaryCard from '@/components/DiaryCard.vue'
 import FilterTabs from '@/components/FilterTabs.vue'
-import { STATUS_LABELS } from '@/data/comics'
+import ConfirmDialog from '@/components/ConfirmDialog.vue'
+import { STATUS_LABELS, type ReadingStatus } from '@/data/comics'
 import { useComicsStore } from '@/stores/comics'
 import { useDiaryStore } from '@/stores/diary'
 
 const route = useRoute()
+const router = useRouter()
 const comicsStore = useComicsStore()
 const diaryStore = useDiaryStore()
 
-const comic = computed(() => comicsStore.findById(String(route.params.id)))
-const entries = computed(() => diaryStore.entriesForComic(String(route.params.id)))
-
-// Zatiaľ len lokálny stav pre dizajn – neskôr sa presunie do Pinia store
-const rating = ref(0)
-const status = ref('')
-
-watch(
-  comic,
-  (value) => {
-    rating.value = value?.rating ?? 0
-    status.value = value?.status ?? ''
-  },
-  { immediate: true },
-)
+const id = computed(() => String(route.params.id))
+const comic = computed(() => comicsStore.findById(id.value))
+const entries = computed(() => diaryStore.entriesForComic(id.value))
 
 const statusTabs = Object.entries(STATUS_LABELS).map(([value, label]) => ({ value, label }))
+
+// v-model na stav a hodnotenie – čítanie zo store, zápis cez akciu store
+const status = computed({
+  get: () => comic.value?.status ?? '',
+  set: (value: string) => comicsStore.setStatus(id.value, value as ReadingStatus),
+})
+
+const rating = computed({
+  get: () => comic.value?.rating ?? 0,
+  set: (value: number) => comicsStore.setRating(id.value, value),
+})
+
+const isFinished = computed(
+  () => !!comic.value && comic.value.readIssues >= comic.value.totalIssues,
+)
+
+// Zmena počtu prečítaných čísel + záznam do denníka, ak pribudlo
+function changeProgress(newRead: number) {
+  if (!comic.value) return
+  const oldRead = comic.value.readIssues
+  comicsStore.setReadIssues(id.value, newRead)
+
+  if (newRead > oldRead) {
+    const range = newRead - oldRead === 1 ? `číslo ${newRead}` : `čísla ${oldRead + 1} – ${newRead}`
+    diaryStore.addEntry(id.value, `${comic.value.title}: prečítané ${range}`)
+  }
+}
+
+function readNextIssue() {
+  if (comic.value) changeProgress(comic.value.readIssues + 1)
+}
+
+// Klik na číslo: neprečítané → prečítané všetky po toto číslo, prečítané → vrátime sa pred neho
+function toggleIssue(issue: number) {
+  if (!comic.value) return
+  changeProgress(issue <= comic.value.readIssues ? issue - 1 : issue)
+}
+
+const deleteOpen = ref(false)
+
+function deleteComic() {
+  diaryStore.removeEntriesForComic(id.value)
+  comicsStore.removeComic(id.value)
+  router.push('/kniznica')
+}
 </script>
 
 <template>
@@ -51,12 +86,28 @@ const statusTabs = Object.entries(STATUS_LABELS).map(([value, label]) => ({ valu
           size="x-large"
           prepend-icon="mdi-plus"
           class="detail__btn"
+          :disabled="isFinished"
+          @click="readNextIssue"
         >
-          Prečítal som ďalšie číslo
+          {{ isFinished ? 'Dočítané' : 'Prečítal som ďalšie číslo' }}
         </v-btn>
         <div class="detail__aside-row">
-          <v-btn variant="outlined" rounded="0" prepend-icon="mdi-pencil">Upraviť</v-btn>
-          <v-btn variant="outlined" rounded="0" prepend-icon="mdi-delete-outline">Odstrániť</v-btn>
+          <v-btn
+            :to="`/komiks/${comic.id}/upravit`"
+            variant="outlined"
+            rounded="0"
+            prepend-icon="mdi-pencil"
+          >
+            Upraviť
+          </v-btn>
+          <v-btn
+            variant="outlined"
+            rounded="0"
+            prepend-icon="mdi-delete-outline"
+            @click="deleteOpen = true"
+          >
+            Odstrániť
+          </v-btn>
         </div>
       </aside>
 
@@ -89,7 +140,7 @@ const statusTabs = Object.entries(STATUS_LABELS).map(([value, label]) => ({ valu
 
         <section class="detail__section">
           <h2 class="detail__heading">{{ comic.unit === 'čísel' ? 'Čísla' : 'Zväzky' }}</h2>
-          <IssueGrid :total="comic.totalIssues" :read="comic.readIssues" />
+          <IssueGrid :total="comic.totalIssues" :read="comic.readIssues" @toggle="toggleIssue" />
         </section>
 
         <section class="detail__section">
@@ -106,6 +157,13 @@ const statusTabs = Object.entries(STATUS_LABELS).map(([value, label]) => ({ valu
       <h1 class="detail__title">Komiks sa nenašiel</h1>
       <v-btn to="/kniznica" color="#111" rounded="0">Späť do knižnice</v-btn>
     </div>
+
+    <ConfirmDialog
+      v-model="deleteOpen"
+      title="Zmazať komiks?"
+      :text="`Komiks ${comic?.title ?? ''} aj jeho záznamy v denníku sa natrvalo zmažú.`"
+      @confirm="deleteComic"
+    />
   </div>
 </template>
 
