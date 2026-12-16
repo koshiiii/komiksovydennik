@@ -3,7 +3,8 @@ import { computed, ref } from 'vue'
 import SectionTitle from '@/components/SectionTitle.vue'
 import FilterTabs from '@/components/FilterTabs.vue'
 import ComicTile from '@/components/ComicTile.vue'
-import { comics } from '@/data/comics'
+import { storeToRefs } from 'pinia'
+import { useComicsStore } from '@/stores/comics'
 
 const tabs = [
   { value: 'vsetko', label: 'Všetko' },
@@ -13,16 +14,15 @@ const tabs = [
   { value: 'odlozene', label: 'Odložené' },
 ]
 
+const comicsStore = useComicsStore()
+const { comics, count, issuesRead } = storeToRefs(comicsStore)
+
 const activeTab = ref('vsetko')
 const search = ref('')
 
 const filteredComics = computed(() =>
-  comics.filter((comic) => activeTab.value === 'vsetko' || comic.status === activeTab.value),
+  comics.value.filter((comic) => activeTab.value === 'vsetko' || comic.status === activeTab.value),
 )
-
-const readTotal = comics
-  .filter((comic) => comic.unit === 'čísel')
-  .reduce((sum, comic) => sum + comic.readIssues, 0)
 </script>
 
 <template>
@@ -30,7 +30,7 @@ const readTotal = comics
     <SectionTitle
       title="moja knižnica"
       level="h1"
-      :subtitle="`${comics.length} komiksov · ${readTotal} prečítaných čísel`"
+      :subtitle="`${count} komiksov · ${issuesRead} prečítaných čísel`"
     />
 
     <div class="library__toolbar">

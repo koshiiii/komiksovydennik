@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import SectionTitle from '@/components/SectionTitle.vue'
 import ComicCover from '@/components/ComicCover.vue'
-import { comics } from '@/data/comics'
+import { computed } from 'vue'
+import { useComicsStore } from '@/stores/comics'
 
-const wishlist = comics.filter((comic) => comic.status === 'chcem-citat')
+const comicsStore = useComicsStore()
+const wishlist = computed(() => comicsStore.byStatus('chcem-citat'))
 </script>
 
 <template>

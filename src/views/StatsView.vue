@@ -2,26 +2,27 @@
 import { computed } from 'vue'
 import SectionTitle from '@/components/SectionTitle.vue'
 import StatCard from '@/components/StatCard.vue'
-import { comics } from '@/data/comics'
+import { storeToRefs } from 'pinia'
+import { useComicsStore } from '@/stores/comics'
 
-const issuesRead = comics
-  .filter((comic) => comic.unit === 'čísel')
-  .reduce((sum, comic) => sum + comic.readIssues, 0)
+const comicsStore = useComicsStore()
+const { comics, issuesRead } = storeToRefs(comicsStore)
 
-const finished = comics.filter((comic) => comic.status === 'precitane').length
+const finished = computed(() => comicsStore.byStatus('precitane').length)
 
-const rated = comics.filter((comic) => comic.rating > 0)
-const averageRating = (rated.reduce((sum, comic) => sum + comic.rating, 0) / rated.length).toFixed(
-  1,
-)
+const averageRating = computed(() => {
+  const rated = comics.value.filter((comic) => comic.rating > 0)
+  if (rated.length === 0) return '–'
+  return (rated.reduce((sum, comic) => sum + comic.rating, 0) / rated.length).toFixed(1)
+})
 
 // Počet komiksov podľa vydavateľa – pre jednoduchý stĺpcový graf
 const publishers = computed(() => {
   const counts = new Map<string, number>()
-  for (const comic of comics) {
+  for (const comic of comics.value) {
     counts.set(comic.publisher, (counts.get(comic.publisher) ?? 0) + 1)
   }
-  const max = Math.max(...counts.values())
+  const max = Math.max(1, ...counts.values())
   return [...counts.entries()]
     .sort((a, b) => b[1] - a[1])
     .map(([name, count]) => ({ name, count, width: `${(count / max) * 100}%` }))

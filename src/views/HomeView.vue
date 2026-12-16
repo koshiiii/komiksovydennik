@@ -5,7 +5,9 @@ import SectionTitle from '@/components/SectionTitle.vue'
 import FilterTabs from '@/components/FilterTabs.vue'
 import CoverSlider from '@/components/CoverSlider.vue'
 import DiaryCard from '@/components/DiaryCard.vue'
-import { comics, diary } from '@/data/comics'
+import { storeToRefs } from 'pinia'
+import { diary } from '@/data/comics'
+import { useComicsStore } from '@/stores/comics'
 
 const tabs = [
   { value: 'vsetko', label: 'Všetko' },
@@ -18,13 +20,14 @@ const tabs = [
   { value: 'Vertigo', label: 'Vertigo' },
 ]
 
+const comicsStore = useComicsStore()
+const { comics, readingNow } = storeToRefs(comicsStore)
+
 const activeTab = ref('vsetko')
 
-const readingNow = computed(() => comics.filter((comic) => comic.status === 'citam'))
-
 const sliderComics = computed(() => {
-  if (activeTab.value === 'vsetko') return comics
-  return comics.filter(
+  if (activeTab.value === 'vsetko') return comics.value
+  return comics.value.filter(
     (comic) => comic.status === activeTab.value || comic.publisher === activeTab.value,
   )
 })

@@ -1,13 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-
-const links = [
-  { to: '/', label: 'Prehľad' },
-  { to: '/kniznica', label: 'Knižnica' },
-  { to: '/dennik', label: 'Denník' },
-  { to: '/statistiky', label: 'Štatistiky' },
-  { to: '/chcem-citat', label: 'Chcem čítať' },
-]
+import { navLinks } from '@/data/navigation'
 
 const menuOpen = ref(false)
 </script>
@@ -31,7 +24,7 @@ const menuOpen = ref(false)
       aria-label="Hlavná navigácia"
     >
       <RouterLink
-        v-for="link in links"
+        v-for="link in navLinks"
         :key="link.to"
         :to="link.to"
         class="app-header__link"

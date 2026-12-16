@@ -1,5 +1,5 @@
-// Vzorové dáta pre dizajn stránky.
-// Neskôr ich nahradí Pinia store s ukladaním (funkcionalita).
+// Typy a vzorové dáta.
+// sampleComics slúžia len ako počiatočný obsah Pinia store (src/stores/comics.ts).
 
 export type ReadingStatus = 'citam' | 'precitane' | 'chcem-citat' | 'odlozene'
 
@@ -38,7 +38,7 @@ export const STATUS_LABELS: Record<ReadingStatus, string> = {
   odlozene: 'Odložené',
 }
 
-export const comics: Comic[] = [
+export const sampleComics: Comic[] = [
   {
     id: 'invincible',
     title: 'Invincible',
@@ -279,7 +279,3 @@ export const diary: DiaryEntry[] = [
     note: '',
   },
 ]
-
-export function findComic(id: string): Comic | undefined {
-  return comics.find((comic) => comic.id === id)
-}

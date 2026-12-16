@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { findComic, type DiaryEntry } from '@/data/comics'
+import type { DiaryEntry } from '@/data/comics'
+import { useComicsStore } from '@/stores/comics'
 
 const props = withDefaults(
   defineProps<{
@@ -10,7 +11,8 @@ const props = withDefaults(
   { large: false },
 )
 
-const comic = computed(() => findComic(props.entry.comicId))
+const comicsStore = useComicsStore()
+const comic = computed(() => comicsStore.findById(props.entry.comicId))
 </script>
 
 <template>

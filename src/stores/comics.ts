@@ -1,26 +1,48 @@
-import { ref, computed } from 'vue'
+import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
+import { sampleComics, type Comic, type ReadingStatus } from '@/data/comics'
 
-export type ReadingStatus = 'chcem-citat' | 'citam' | 'precitane'
-
-export interface Comic {
-  id: number
-  title: string
-  status: ReadingStatus
-  rating: number
-}
-
+/**
+ * Store s knižnicou komiksov.
+ * Stav sa vďaka pinia-plugin-persistedstate ukladá do localStorage,
+ * takže po obnovení stránky sa nič nestratí.
+ */
 export const useComicsStore = defineStore(
   'comics',
   () => {
-    const comics = ref<Comic[]>([])
+    // Pri prvom spustení naplníme knižnicu vzorovými komiksami
+    const comics = ref<Comic[]>(structuredClone(sampleComics))
+
+    // --- getters ---
     const count = computed(() => comics.value.length)
 
-    function addComic(title: string) {
-      comics.value.push({ id: Date.now(), title, status: 'chcem-citat', rating: 0 })
+    const readingNow = computed(() => comics.value.filter((comic) => comic.status === 'citam'))
+
+    const issuesRead = computed(() =>
+      comics.value
+        .filter((comic) => comic.unit === 'čísel')
+        .reduce((sum, comic) => sum + comic.readIssues, 0),
+    )
+
+    function findById(id: string): Comic | undefined {
+      return comics.value.find((comic) => comic.id === id)
     }
 
-    return { comics, count, addComic }
+    function byStatus(status: ReadingStatus): Comic[] {
+      return comics.value.filter((comic) => comic.status === status)
+    }
+
+    // --- actions ---
+    function resetToSample() {
+      comics.value = structuredClone(sampleComics)
+    }
+
+    return { comics, count, readingNow, issuesRead, findById, byStatus, resetToSample }
   },
-  { persist: true },
+  {
+    persist: {
+      key: 'komiksovy-dennik:comics',
+      pick: ['comics'],
+    },
+  },
 )
